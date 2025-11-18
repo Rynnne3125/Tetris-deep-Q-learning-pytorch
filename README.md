@@ -27,3 +27,4 @@ You could find my trained model at **trained_models/tetris**
 * **pytorch** 
 * **numpy**
 * **matplotlib**
+# Tetris-deep-Q-learning-pytorch
