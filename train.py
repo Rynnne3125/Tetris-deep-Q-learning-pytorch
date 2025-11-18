@@ -1,6 +1,4 @@
-"""
-@author: Viet Nguyen <nhviet1009@gmail.com>
-"""
+
 import argparse
 import os
 import shutil
@@ -44,9 +42,13 @@ def train(opt):
         torch.cuda.manual_seed(123)
     else:
         torch.manual_seed(123)
+
+    # tạo folder log và saved nếu chưa có
     if os.path.isdir(opt.log_path):
         shutil.rmtree(opt.log_path)
     os.makedirs(opt.log_path)
+    os.makedirs(opt.saved_path, exist_ok=True)
+
     writer = SummaryWriter(opt.log_path)
     env = Tetris(width=opt.width, height=opt.height, block_size=opt.block_size)
     model = DeepQNetwork()
@@ -139,9 +141,9 @@ def train(opt):
         writer.add_scalar('Train/Cleared lines', final_cleared_lines, epoch - 1)
 
         if epoch > 0 and epoch % opt.save_interval == 0:
-            torch.save(model, "{}/tetris_{}".format(opt.saved_path, epoch))
+            torch.save(model.state_dict(), "{}/tetris_{}.pth".format(opt.saved_path, epoch))
 
-    torch.save(model, "{}/tetris".format(opt.saved_path))
+    torch.save(model.state_dict(), "{}/tetris.pth".format(opt.saved_path))
 
 
 if __name__ == "__main__":
